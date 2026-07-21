@@ -17,3 +17,11 @@ def test_age():
     data = response.get_json()
 
     assert data["age"] == 31
+
+def test_invalid_year():
+
+    client = app.test_client()
+
+    response = client.get("/age/2030")
+
+    assert response.status_code == 400
